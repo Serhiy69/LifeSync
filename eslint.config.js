@@ -5,7 +5,13 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'cypress/**', 'cypress.config.js']),
+  globalIgnores([
+    'dist',
+    'coverage/**',
+    '.nyc_output/**',
+    'cypress/**',
+    'cypress.config.js',
+  ]),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -22,6 +28,10 @@ export default defineConfig([
         vi: 'readonly',
         beforeEach: 'readonly',
         afterEach: 'readonly',
+        cy: 'readonly',
+        Cypress: 'readonly',
+        before: 'readonly',
+        after: 'readonly',
       },
       parserOptions: { ecmaFeatures: { jsx: true } },
     },

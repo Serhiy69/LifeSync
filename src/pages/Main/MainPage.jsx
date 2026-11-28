@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useTaskContext } from '../features/tasks/TaskContext';
+import { useTaskContext } from '../../features/tasks/TaskContext.jsx';
 import styles from './MainPage.module.css';
 
 
@@ -43,7 +43,7 @@ export default function MainPage() {
     }
 
     return completed;
-  }, [tasks, filterPeriod, todayStr]);
+  }, [tasks, filterPeriod, today, todayStr]);
 
 
   const stats = useMemo(() => {
