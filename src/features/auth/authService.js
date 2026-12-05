@@ -1,4 +1,7 @@
-const API_URL = 'http://localhost:5000/api/auth';
+const BASE_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:5000'
+).replace(/\/$/, '');
+const API_URL = `${BASE_URL}/api/auth`;
 
 export const authService = {
   async login(email, password) {
@@ -16,7 +19,6 @@ export const authService = {
     }
 
     const data = await response.json();
-
 
     localStorage.setItem('lifesync_token', data.token);
     localStorage.setItem('lifesync_user', JSON.stringify(data.user));
